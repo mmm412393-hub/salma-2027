@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى أجمل سلمى - 1/1/2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #120c1d;
+      --bg-2: #241436;
+      --card-bg: rgba(255, 250, 244, 0.96);
+      --ink: #24192d;
+      --gold: #d4a359;
+      --gold-soft: #f5d89c;
+      --rose: #d95d7a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Cairo", sans-serif;
+      background: radial-gradient(circle at top, var(--bg-2), var(--bg-1) 70%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px;
+      overflow-x: hidden;
+    }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -20px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-110vh) scale(1.15); opacity: 0; }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .envelope-screen {
+      text-align: center;
+      padding: 40px 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 216, 156, 0.25);
+      border-radius: 28px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    .date-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(212, 163, 89, 0.18);
+      border: 1px solid rgba(245, 216, 156, 0.4);
+      color: var(--gold-soft);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .envelope-icon {
+      font-size: 4.5rem;
+      margin: 8px 0 18px;
+      filter: drop-shadow(0 10px 24px rgba(212, 163, 89, 0.35));
+    }
+
+    .open-btn {
+      background: linear-gradient(135deg, #e3b366, #c68642);
+      color: #1b1024;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 34px;
+      font-family: "Cairo", sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(212, 163, 89, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .open-btn:hover { transform: translateY(-2px) scale(1.02); }
+
+    .card {
+      display: none;
+      background: var(--card-bg);
+      color: var(--ink);
+      border-radius: 28px;
+      padding: 36px 28px 32px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(212, 163, 89, 0.45);
+      animation: cardIn 0.65s ease forwards;
+    }
+
+    .card.visible { display: block; }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: #7c5c3b;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .title-row {
+      text-align: right;
+      font-family: "Amiri", serif;
+      font-weight: 700;
+      font-size: clamp(1.55rem, 4.2vw, 2.05rem);
+      line-height: 1.45;
+      margin: 0 0 20px;
+      border-right: 4px solid var(--gold);
+      padding-right: 14px;
+    }
+
+    .title-text {
+      background: linear-gradient(135deg, #8c5319, #d49b42, #7a3e28);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .title-emoji {
+      color: initial;
+      -webkit-text-fill-color: initial;
+      background: none;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      margin-right: 6px;
+    }
+
+    .message-body {
+      text-align: right;
+      white-space: pre-line;
+      font-size: clamp(1.18rem, 3.1vw, 1.42rem);
+      line-height: 2;
+      color: var(--ink);
+      min-height: 180px;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: var(--rose);
+      vertical-align: -0.2em;
+      margin-right: 3px;
+      animation: blink 0.85s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .signature {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(140, 83, 25, 0.25);
+      text-align: left;
+      font-family: "Amiri", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #8c3b52;
+    }
+
+    .actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(140, 83, 25, 0.35);
+      color: #5d3d22;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-family: "Cairo", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 6, 16, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      background: #fffaf4;
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .modal label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin: 12px 0 6px;
+    }
+
+    .modal input, .modal textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #d5c3ae;
+      font-family: "Cairo", sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .modal-actions {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+
+  <main class="stage">
+    <section class="envelope-screen" id="envelopeScreen">
+      <div class="date-badge">1/1/2027</div>
+      <div class="envelope-icon">💌</div>
+      <h1 style="margin: 0 0 10px; font-family: 'Amiri', serif; font-size: 2rem;">رسالة خاصة جدًا</h1>
+      <p style="margin: 0 0 24px; color: #eadcf5;">اضغطي لفتح الرسالة وتشغيل الموسيقى</p>
+      <button class="open-btn" id="openBtn" type="button">افتحي الرسالة ✨</button>
+    </section>
+
+    <article class="card" id="card">
+      <div class="card-top">
+        <span>بداية سنة جديدة</span>
+        <span id="dateDisplay">1/1/2027</span>
+      </div>
+
+      <h2 class="title-row" aria-label="إلى أجمل سلمى 🥳🥳🥳">
+        <span class="title-text" id="titleTyped"></span><span class="title-emoji" id="titleEmoji"></span>
+      </h2>
+
+      <div class="message-body" id="messageTyped"></div><span class="caret" id="caret"></span>
+
+      <div class="signature" id="signatureDisplay">اخوكي وصاحبك محمد❤️</div>
+
+      <div class="actions">
+        <button class="btn-ghost" id="replayBtn" type="button">إعادة الكتابة</button>
+        <button class="btn-ghost" id="editBtn" type="button">تعديل النص</button>
+      </div>
+    </article>
+  </main>
+
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <h3 style="margin: 0;">تعديل الرسالة (محليًا على هذا المتصفح)</h3>
+      <label for="inputTitle">العنوان</label>
+      <input id="inputTitle" type="text" />
+      <label for="inputMessage">نص الرسالة</label>
+      <textarea id="inputMessage" rows="6"></textarea>
+      <label for="inputSignature">التوقيع</label>
+      <input id="inputSignature" type="text" />
+      <div class="modal-actions">
+        <button class="btn-ghost" id="cancelEdit" type="button">إلغاء</button>
+        <button class="open-btn" id="saveEdit" type="button" style="padding: 9px 20px; font-size: 0.95rem;">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "gift_msg_v10";
+      const DEFAULTS = {
+        title: "إلى أجمل سلمى",
+        titleEmoji: "🥳🥳🥳",
+        date: "1/1/2027",
+        signature: "اخوكي وصاحبك محمد❤️",
+        message:
+          "كل سنه وانتي طيبة يا حبيبتي وربنا مايحرمني منك ابدا وان شاءالله تكون سنة سعيدة عليكي واحسن من اي سنه فاتت وتحققي كل اللي بتتمنيه. انا قد ما اقول معرفش اقول ايه عنك او وقوفك جنبي او المرات اللي ساعدتيني فيها او فرحتيني فيها مش لاقي كلام بس ان شاءالله نفضل مع بعض ونعدي كل حاجة مع بعض ويارب تكوني بخير دايما وابدا ومشوفش فيكي حاجة وحشة ابدا ابدا اللهم امين.\nسنه سعيدة عليكي ياجميل❤️❤️❤️🫂🫂🫂🫂"
+      };
+
+      let state = Object.assign({}, DEFAULTS);
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && typeof saved === "object") {
+          state = Object.assign({}, DEFAULTS, saved);
+        }
+      } catch (_) {}
+
+      const envelopeScreen = document.getElementById("envelopeScreen");
+      const card = document.getElementById("card");
+      const openBtn = document.getElementById("openBtn");
+      const titleTyped = document.getElementById("titleTyped");
+      const titleEmoji = document.getElementById("titleEmoji");
+      const messageTyped = document.getElementById("messageTyped");
+      const signatureDisplay = document.getElementById("signatureDisplay");
+      const dateDisplay = document.getElementById("dateDisplay");
+      const caret = document.getElementById("caret");
+
+      let audioCtx = null;
+      let musicTimer = null;
+      let typingTimer = null;
+      let runToken = 0;
+
+      function startPiano() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          if (musicTimer) return;
+
+          const notes = [261.63, 329.63, 392.0, 523.25, 493.88, 392.0, 349.23, 329.63];
+          let idx = 0;
+
+          const playNote = () => {
+            if (!audioCtx || audioCtx.state !== "running") return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(notes[idx % notes.length], now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.045, now + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.35);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 1.4);
+            idx++;
+          };
+
+          playNote();
+          musicTimer = setInterval(playNote, 720);
+        } catch (_) {}
+      }
+
+      function typeSequence() {
+        runToken++;
+        const token = runToken;
+        clearTimeout(typingTimer);
+
+        titleTyped.textContent = "";
+        titleEmoji.textContent = "";
+        messageTyped.textContent = "";
+        caret.style.display = "inline-block";
+        dateDisplay.textContent = state.date;
+        signatureDisplay.textContent = state.signature;
+
+        const titleChars = Array.from(state.title || "");
+        const bodyChars = Array.from(state.message || "");
+        let i = 0;
+
+        function stepTitle() {
+          if (token !== runToken) return;
+          if (i < titleChars.length) {
+            titleTyped.textContent += titleChars[i++];
+            typingTimer = setTimeout(stepTitle, 85);
+          } else {
+            titleEmoji.textContent = state.titleEmoji || "";
+            i = 0;
+            typingTimer = setTimeout(stepBody, 220);
+          }
+        }
+
+        function stepBody() {
+          if (token !== runToken) return;
+          if (i < bodyChars.length) {
+            messageTyped.textContent += bodyChars[i++];
+            typingTimer = setTimeout(stepBody, 70);
+          } else {
+            caret.style.display = "none";
+          }
+        }
+
+        stepTitle();
+      }
+
+      function openCard() {
+        startPiano();
+        envelopeScreen.style.display = "none";
+        card.classList.add("visible");
+        typeSequence();
+      }
+
+      openBtn.addEventListener("click", openCard);
+      document.getElementById("replayBtn").addEventListener("click", () => {
+        startPiano();
+        typeSequence();
+      });
+
+      const editModal = document.getElementById("editModal");
+      const inputTitle = document.getElementById("inputTitle");
+      const inputMessage = document.getElementById("inputMessage");
+      const inputSignature = document.getElementById("inputSignature");
+
+      document.getElementById("editBtn").addEventListener("click", () => {
+        inputTitle.value = state.title;
+        inputMessage.value = state.message;
+        inputSignature.value = state.signature;
+        editModal.classList.add("open");
+      });
+
+      document.getElementById("cancelEdit").addEventListener("click", () => {
+        editModal.classList.remove("open");
+      });
+
+      document.getElementById("saveEdit").addEventListener("click", () => {
+        state.title = inputTitle.value.trim() || DEFAULTS.title;
+        state.message = inputMessage.value || DEFAULTS.message;
+        state.signature = inputSignature.value.trim() || DEFAULTS.signature;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+        editModal.classList.remove("open");
+        typeSequence();
+      });
+
+      const particles = document.getElementById("particles");
+      const glyphs = ["✨", "💛", "🎉", "💖"];
+      for (let p = 0; p < 18; p++) {
+        const el = document.createElement("span");
+        el.className = "particle";
+        el.textContent = glyphs[p % glyphs.length];
+        el.style.left = Math.random() * 100 + "%";
+        el.style.fontSize = 12 + Math.random() * 14 + "px";
+        el.style.animationDuration = 8 + Math.random() * 8 + "s";
+        el.style.animationDelay = Math.random() * 6 + "s";
+        particles.appendChild(el);
+      }
+
+      document.addEventListener("pointerdown", startPiano, { once: true });
+    })();
+  </script>
+</body>
+</html>
