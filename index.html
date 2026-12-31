@@ -1,478 +1,635 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إلى أجمل سلمى - 1/1/2027</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-1: #120c1d;
-      --bg-2: #241436;
-      --card-bg: rgba(255, 250, 244, 0.96);
-      --ink: #24192d;
-      --gold: #d4a359;
-      --gold-soft: #f5d89c;
-      --rose: #d95d7a;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة خاصة | 1/1/2027</title>
 
-    * { box-sizing: border-box; }
+    <!-- تحميل خطوط عربية راقية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Cairo", sans-serif;
-      background: radial-gradient(circle at top, var(--bg-2), var(--bg-1) 70%);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 14px;
-      overflow-x: hidden;
-    }
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-    .particles {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
+    <style>
+        /* إعدادات الخطوط والخلفية الليلية الدافئة */
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at 50% -15%, #3d142c 0%, #1d0e28 45%, #090b18 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fdf8ee;
+            margin: 0;
+        }
 
-    .particle {
-      position: absolute;
-      bottom: -20px;
-      opacity: 0;
-      animation: floatUp linear infinite;
-    }
+        .font-amiri {
+            font-family: 'Amiri', serif;
+        }
 
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(0.8); opacity: 0; }
-      15% { opacity: 0.75; }
-      85% { opacity: 0.65; }
-      100% { transform: translateY(-110vh) scale(1.15); opacity: 0; }
-    }
+        /* كانفاس النجوم والشُهب والذرات الذهبية */
+        #skyCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
 
-    .stage {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 680px;
-    }
+        /* توهج خلفي رومانسي ناعم */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.22;
+        }
 
-    .envelope-screen {
-      text-align: center;
-      padding: 40px 20px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(245, 216, 156, 0.25);
-      border-radius: 28px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
-    }
+        /* تصميم الظرف ثلاثي الأبعاد */
+        .envelope-wrapper {
+            perspective: 1200px;
+        }
 
-    .date-badge {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: rgba(212, 163, 89, 0.18);
-      border: 1px solid rgba(245, 216, 156, 0.4);
-      color: var(--gold-soft);
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-    }
+        .envelope-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(230, 197, 122, 0.38);
+            box-shadow:
+                0 25px 60px -15px rgba(0, 0, 0, 0.75),
+                0 0 40px rgba(230, 197, 122, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+        }
 
-    .envelope-icon {
-      font-size: 4.5rem;
-      margin: 8px 0 18px;
-      filter: drop-shadow(0 10px 24px rgba(212, 163, 89, 0.35));
-    }
+        .envelope-card:hover {
+            transform: translateY(-6px) rotateX(4deg);
+            box-shadow:
+                0 32px 70px -15px rgba(0, 0, 0, 0.82),
+                0 0 55px rgba(230, 197, 122, 0.25);
+        }
 
-    .open-btn {
-      background: linear-gradient(135deg, #e3b366, #c68642);
-      color: #1b1024;
-      border: none;
-      border-radius: 999px;
-      padding: 14px 34px;
-      font-family: "Cairo", sans-serif;
-      font-size: 1.08rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 12px 30px rgba(212, 163, 89, 0.35);
-      transition: transform 0.2s ease;
-    }
+        .envelope-flap {
+            transform-origin: top center;
+            clip-path: polygon(0 0, 100% 0, 50% 56%);
+            background: linear-gradient(180deg, rgba(230, 197, 122, 0.25) 0%, rgba(58, 18, 40, 0.8) 100%);
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+        }
 
-    .open-btn:hover { transform: translateY(-2px) scale(1.02); }
+        .is-open .envelope-flap {
+            transform: rotateX(175deg);
+            z-index: 0;
+        }
 
-    .card {
-      display: none;
-      background: var(--card-bg);
-      color: var(--ink);
-      border-radius: 28px;
-      padding: 36px 28px 32px;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(212, 163, 89, 0.45);
-      animation: cardIn 0.65s ease forwards;
-    }
+        /* الختم الشمعي الذهبي */
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #f7e4b2 0%, #d4a64c 55%, #8f641c 100%);
+            box-shadow:
+                0 8px 25px rgba(230, 197, 122, 0.45),
+                inset 0 2px 4px rgba(255, 255, 255, 0.65),
+                inset 0 -3px 6px rgba(80, 50, 10, 0.45);
+            animation: sealPulse 2.6s ease-in-out infinite;
+            transition: transform 0.45s ease, opacity 0.4s ease;
+        }
 
-    .card.visible { display: block; }
+        @keyframes sealPulse {
+            0%, 100% { box-shadow: 0 8px 25px rgba(230, 197, 122, 0.45), 0 0 0 0 rgba(230, 197, 122, 0.35); }
+            50% { box-shadow: 0 10px 30px rgba(230, 197, 122, 0.65), 0 0 0 14px rgba(230, 197, 122, 0); }
+        }
 
-    @keyframes cardIn {
-      from { opacity: 0; transform: translateY(24px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+        .is-open .wax-seal {
+            opacity: 0;
+            transform: scale(0.35) rotate(20deg);
+            animation: none;
+        }
 
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      color: #7c5c3b;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
+        /* زر الفتح المتوهج */
+        .glow-btn {
+            background: linear-gradient(135deg, #f7e4b2 0%, #d4a64c 55%, #b9872d 100%);
+            box-shadow: 0 12px 32px rgba(230, 197, 122, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
 
-    .title-row {
-      text-align: right;
-      font-family: "Amiri", serif;
-      font-weight: 700;
-      font-size: clamp(1.55rem, 4.2vw, 2.05rem);
-      line-height: 1.45;
-      margin: 0 0 20px;
-      border-right: 4px solid var(--gold);
-      padding-right: 14px;
-    }
+        .glow-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 40px rgba(230, 197, 122, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
 
-    .title-text {
-      background: linear-gradient(135deg, #8c5319, #d49b42, #7a3e28);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
+        /* بطاقة الرسالة الزجاجية */
+        .letter-glass {
+            background: linear-gradient(155deg, rgba(255, 248, 238, 0.12) 0%, rgba(38, 16, 41, 0.62) 55%, rgba(16, 12, 28, 0.82) 100%);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(230, 197, 122, 0.38);
+            box-shadow:
+                0 30px 80px -20px rgba(0, 0, 0, 0.82),
+                0 0 50px rgba(230, 197, 122, 0.12),
+                inset 0 1px 0 rgba(255, 245, 220, 0.25);
+            opacity: 0;
+            transform: translateY(28px) scale(0.96);
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
 
-    .title-emoji {
-      color: initial;
-      -webkit-text-fill-color: initial;
-      background: none;
-      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-      margin-right: 6px;
-    }
+        .letter-glass.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
 
-    .message-body {
-      text-align: right;
-      white-space: pre-line;
-      font-size: clamp(1.18rem, 3.1vw, 1.42rem);
-      line-height: 2;
-      color: var(--ink);
-      min-height: 180px;
-    }
+        /* مؤشر الكتابة */
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.15em;
+            background-color: #e6c57a;
+            vertical-align: middle;
+            margin-right: 4px;
+            animation: blinkCursor 0.85s infinite;
+        }
 
-    .caret {
-      display: inline-block;
-      width: 2px;
-      height: 1.2em;
-      background: var(--rose);
-      vertical-align: -0.2em;
-      margin-right: 3px;
-      animation: blink 0.85s infinite;
-    }
-
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-
-    .signature {
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px dashed rgba(140, 83, 25, 0.25);
-      text-align: left;
-      font-family: "Amiri", serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #8c3b52;
-    }
-
-    .actions {
-      margin-top: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
-    }
-
-    .btn-ghost {
-      background: transparent;
-      border: 1px solid rgba(140, 83, 25, 0.35);
-      color: #5d3d22;
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-family: "Cairo", sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 6, 16, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 20;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 500px;
-      background: #fffaf4;
-      color: var(--ink);
-      border-radius: 20px;
-      padding: 22px;
-    }
-
-    .modal label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin: 12px 0 6px;
-    }
-
-    .modal input, .modal textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid #d5c3ae;
-      font-family: "Cairo", sans-serif;
-      font-size: 0.95rem;
-    }
-
-    .modal-actions {
-      margin-top: 16px;
-      display: flex;
-      gap: 10px;
-      justify-content: flex-end;
-    }
-  </style>
+        @keyframes blinkCursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
 </head>
-<body>
-  <div class="particles" id="particles"></div>
+<body class="flex flex-col items-center justify-between p-4 sm:p-6">
 
-  <main class="stage">
-    <section class="envelope-screen" id="envelopeScreen">
-      <div class="date-badge">1/1/2027</div>
-      <div class="envelope-icon">💌</div>
-      <h1 style="margin: 0 0 10px; font-family: 'Amiri', serif; font-size: 2rem;">رسالة خاصة جدًا</h1>
-      <p style="margin: 0 0 24px; color: #eadcf5;">اضغطي لفتح الرسالة وتشغيل الموسيقى</p>
-      <button class="open-btn" id="openBtn" type="button">افتحي الرسالة ✨</button>
-    </section>
+    <!-- خلفية النجوم والشُهب وزينة القلوب الذهبية -->
+    <canvas id="skyCanvas"></canvas>
+    <div class="ambient-glow w-72 h-72 sm:w-96 sm:h-96 bg-[#7a284f] -top-20 -right-16"></div>
+    <div class="ambient-glow w-72 h-72 sm:w-96 sm:h-96 bg-[#e6c57a] bottom-10 -left-24" style="opacity: 0.14;"></div>
 
-    <article class="card" id="card">
-      <div class="card-top">
-        <span>بداية سنة جديدة</span>
-        <span id="dateDisplay">1/1/2027</span>
-      </div>
+    <!-- المحتوى الرئيسي -->
+    <main class="relative z-10 w-full max-w-2xl flex-1 flex flex-col items-center justify-center my-10 sm:my-14">
 
-      <h2 class="title-row" aria-label="إلى أجمل سلمى 🥳🥳🥳">
-        <span class="title-text" id="titleTyped"></span><span class="title-emoji" id="titleEmoji"></span>
-      </h2>
+        <!-- الشاشة الأولى: الظرف -->
+        <section id="envelopeSection" class="w-full flex flex-col items-center justify-center transition-all duration-500">
+            <div class="text-center mb-8 sm:mb-10 px-2">
+                <p id="topDate" class="text-[#e6c57a] text-xs sm:text-sm tracking-[0.22em] mb-3 font-light">
+                    ✦ 1/1/2027 ✦
+                </p>
+                <h1 class="font-amiri text-2xl sm:text-3xl md:text-4xl text-white/95 leading-relaxed">
+                    كل سنة وانتي طيبة يا حبيبتي
+                </h1>
+            </div>
 
-      <div class="message-body" id="messageTyped"></div><span class="caret" id="caret"></span>
+            <!-- مجسم الظرف التفاعلي -->
+            <div id="envelopeTrigger" role="button" tabindex="0" aria-label="افتحي رسالتك"
+                class="envelope-wrapper w-full max-w-[330px] sm:max-w-[420px] cursor-pointer focus:outline-none">
+                <div id="envelopeBox" class="envelope-card relative w-full h-52 sm:h-64 rounded-2xl sm:rounded-3xl flex items-center justify-center overflow-visible">
+                    <div class="absolute inset-3.5 rounded-xl sm:rounded-2xl border border-dashed border-[#e6c57a]/30 pointer-events-none"></div>
+                    <div class="envelope-flap absolute top-0 left-0 right-0 h-full rounded-t-2xl sm:rounded-t-3xl pointer-events-none"></div>
 
-      <div class="signature" id="signatureDisplay">اخوكي وصاحبك محمد❤️</div>
+                    <!-- الختم الشمعي الذهبي -->
+                    <div class="wax-seal absolute z-20 top-[53%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-full flex items-center justify-center pointer-events-none border border-[#f7e4b2]/70">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 sm:w-8 sm:h-8 text-[#3a1228]" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
 
-      <div class="actions">
-        <button class="btn-ghost" id="replayBtn" type="button">إعادة الكتابة</button>
-        <button class="btn-ghost" id="editBtn" type="button">تعديل النص</button>
-      </div>
-    </article>
-  </main>
+                    <div class="absolute bottom-4 left-0 right-0 text-center z-0 pointer-events-none">
+                        <span id="coverDate" class="text-[11px] sm:text-xs text-[#f7e4b2]/70 tracking-widest font-light">1/1/2027</span>
+                    </div>
+                </div>
+            </div>
 
-  <div class="modal-backdrop" id="editModal">
-    <div class="modal">
-      <h3 style="margin: 0;">تعديل الرسالة (محليًا على هذا المتصفح)</h3>
-      <label for="inputTitle">العنوان</label>
-      <input id="inputTitle" type="text" />
-      <label for="inputMessage">نص الرسالة</label>
-      <textarea id="inputMessage" rows="6"></textarea>
-      <label for="inputSignature">التوقيع</label>
-      <input id="inputSignature" type="text" />
-      <div class="modal-actions">
-        <button class="btn-ghost" id="cancelEdit" type="button">إلغاء</button>
-        <button class="open-btn" id="saveEdit" type="button" style="padding: 9px 20px; font-size: 0.95rem;">حفظ</button>
-      </div>
-    </div>
-  </div>
+            <!-- زر فتح الرسالة -->
+            <button id="openBtn" type="button"
+                class="glow-btn mt-10 sm:mt-12 px-9 py-3.5 rounded-full text-[#24101f] font-bold text-sm sm:text-base border border-[#f7e4b2]/70 cursor-pointer">
+                افتحي رسالتك ✨
+            </button>
+        </section>
 
-  <script>
-    (function () {
-      const STORAGE_KEY = "gift_msg_v10";
-      const DEFAULTS = {
-        title: "إلى أجمل سلمى",
-        titleEmoji: "🥳🥳🥳",
-        date: "1/1/2027",
-        signature: "اخوكي وصاحبك محمد❤️",
-        message:
-          "كل سنه وانتي طيبة يا حبيبتي وربنا مايحرمني منك ابدا وان شاءالله تكون سنة سعيدة عليكي واحسن من اي سنه فاتت وتحققي كل اللي بتتمنيه. انا قد ما اقول معرفش اقول ايه عنك او وقوفك جنبي او المرات اللي ساعدتيني فيها او فرحتيني فيها مش لاقي كلام بس ان شاءالله نفضل مع بعض ونعدي كل حاجة مع بعض ويارب تكوني بخير دايما وابدا ومشوفش فيكي حاجة وحشة ابدا ابدا اللهم امين.\nسنه سعيدة عليكي ياجميل❤️❤️❤️🫂🫂🫂🫂"
-      };
+        <!-- الشاشة الثانية: بطاقة الرسالة -->
+        <section id="letterSection" class="hidden w-full">
+            <article id="letterCard" class="letter-glass relative w-full rounded-3xl p-6 sm:p-11 md:p-12 overflow-hidden">
+                <!-- زوايا زخرفية ذهبية -->
+                <div class="absolute top-3.5 right-3.5 w-7 h-7 border-t-2 border-r-2 border-[#e6c57a]/45 rounded-tr-xl pointer-events-none"></div>
+                <div class="absolute top-3.5 left-3.5 w-7 h-7 border-t-2 border-l-2 border-[#e6c57a]/45 rounded-tl-xl pointer-events-none"></div>
+                <div class="absolute bottom-3.5 right-3.5 w-7 h-7 border-b-2 border-r-2 border-[#e6c57a]/45 rounded-br-xl pointer-events-none"></div>
+                <div class="absolute bottom-3.5 left-3.5 w-7 h-7 border-b-2 border-l-2 border-[#e6c57a]/45 rounded-bl-xl pointer-events-none"></div>
 
-      let state = Object.assign({}, DEFAULTS);
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (saved && typeof saved === "object") {
-          state = Object.assign({}, DEFAULTS, saved);
-        }
-      } catch (_) {}
+                <!-- ترويسة البطاقة -->
+                <header class="flex items-center justify-between border-b border-[#e6c57a]/25 pb-4 mb-6">
+                    <div class="flex items-center gap-2 text-[#f7e4b2]">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#e598a8]" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                        <span class="text-xs sm:text-sm font-medium">بداية سنة جديدة سعيدة</span>
+                    </div>
+                    <time id="letterDate" class="text-xs text-white/65 font-light">1/1/2027</time>
+                </header>
 
-      const envelopeScreen = document.getElementById("envelopeScreen");
-      const card = document.getElementById("card");
-      const openBtn = document.getElementById("openBtn");
-      const titleTyped = document.getElementById("titleTyped");
-      const titleEmoji = document.getElementById("titleEmoji");
-      const messageTyped = document.getElementById("messageTyped");
-      const signatureDisplay = document.getElementById("signatureDisplay");
-      const dateDisplay = document.getElementById("dateDisplay");
-      const caret = document.getElementById("caret");
+                <!-- عنوان التحية داخل الرسالة -->
+                <h2 id="letterTitle"
+                    class="font-amiri font-bold text-right bg-gradient-to-l from-[#f7e4b2] via-[#e6c57a] to-[#f3d1c1] bg-clip-text text-transparent mb-6 leading-relaxed min-h-[3.2rem]"
+                    style="font-size: clamp(1.85rem, 5.2vw, 2.5rem); font-family: 'Amiri', serif; font-weight: 700; text-align: right;">
+                </h2>
 
-      let audioCtx = null;
-      let musicTimer = null;
-      let typingTimer = null;
-      let runToken = 0;
+                <!-- نص الرسالة مع تأثير الكتابة البطيء -->
+                <div class="min-h-[170px] sm:min-h-[190px] mb-9">
+                    <p id="letterBody"
+                        class="font-amiri text-[#fdf8ee] whitespace-pre-line text-right"
+                        style="font-size: clamp(1.3rem, 3.8vw, 1.65rem); line-height: 2.0; text-align: right;"></p>
+                </div>
 
-      function startPiano() {
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return;
-          if (!audioCtx) audioCtx = new AudioContextClass();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          if (musicTimer) return;
+                <!-- التوقيع والتاريخ وأزرار التحكم البسيطة -->
+                <footer class="pt-5 border-t border-[#e6c57a]/25 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
+                    <div>
+                        <p id="letterSignature" class="font-amiri text-2xl sm:text-3xl font-bold text-[#f7e4b2]">اخوكي وصاحبك محمد❤️</p>
+                        <p id="letterFooterDate" class="text-xs text-white/55 mt-1 font-light">1/1/2027</p>
+                    </div>
 
-          const notes = [261.63, 329.63, 392.0, 523.25, 493.88, 392.0, 349.23, 329.63];
-          let idx = 0;
+                    <div class="flex items-center gap-2">
+                        <button id="replayBtn" type="button"
+                            class="text-xs text-[#f7e4b2] border border-[#e6c57a]/35 hover:border-[#e6c57a]/65 bg-white/5 hover:bg-white/10 rounded-full px-4 py-2 transition">
+                            إعادة الكتابة ✨
+                        </button>
+                        <button id="closeBtn" type="button"
+                            class="text-xs text-white/75 hover:text-white border border-white/20 hover:border-white/40 bg-white/5 hover:bg-white/10 rounded-full px-4 py-2 transition">
+                            إغلاق
+                        </button>
+                    </div>
+                </footer>
+            </article>
+        </section>
 
-          const playNote = () => {
-            if (!audioCtx || audioCtx.state !== "running") return;
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(notes[idx % notes.length], now);
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(0.045, now + 0.05);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.35);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 1.4);
-            idx++;
-          };
+    </main>
 
-          playNote();
-          musicTimer = setInterval(playNote, 720);
-        } catch (_) {}
-      }
+    <!-- تذييل الصفحة -->
+    <footer class="relative z-10 text-center pb-2 text-[11px] text-white/40 font-light">
+        كل عام وأنتِ بخير دائماً وأبداً • 2027
+    </footer>
 
-      function typeSequence() {
-        runToken++;
-        const token = runToken;
-        clearTimeout(typingTimer);
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            /* =====================================================
+               1. بيانات الرسالة الثابتة
+            ===================================================== */
+            const GIFT_DATA = {
+                title: 'إلى أجمل سلمى 🥳🥳🥳',
+                message: 'كل سنه وانتي طيبة يا حبيبتي وربنا مايحرمني منك ابدا وان شاءالله تكون سنة سعيدة عليكي واحسن من اي سنه فاتت وتحققي كل اللي بتتمنيه. انا قد ما اقول معرفش اقول ايه عنك او وقوفك جنبي او المرات اللي ساعدتيني فيها او فرحتيني فيها مش لاقي كلام بس ان شاءالله نفضل مع بعض ونعدي كل حاجة مع بعض ويارب تكوني بخير دايما وابدا ومشوفش فيكي حاجة وحشة ابدا ابدا اللهم امين.\nسنه سعيدة عليكي ياجميل❤️❤️❤️🫂🫂🫂🫂',
+                signature: 'اخوكي وصاحبك محمد❤️',
+                date: '1/1/2027'
+            };
 
-        titleTyped.textContent = "";
-        titleEmoji.textContent = "";
-        messageTyped.textContent = "";
-        caret.style.display = "inline-block";
-        dateDisplay.textContent = state.date;
-        signatureDisplay.textContent = state.signature;
+            function applyDataToUI(data) {
+                document.getElementById('topDate').textContent = '✦ ' + data.date + ' ✦';
+                document.getElementById('coverDate').textContent = data.date;
+                document.getElementById('letterDate').textContent = data.date;
+                document.getElementById('letterFooterDate').textContent = data.date;
+                document.getElementById('letterSignature').textContent = data.signature;
+            }
 
-        const titleChars = Array.from(state.title || "");
-        const bodyChars = Array.from(state.message || "");
-        let i = 0;
+            /* =====================================================
+               2. كانفاس النجوم والشُهب والذرات الذهبية
+            ===================================================== */
+            const canvas = document.getElementById('skyCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            let stars = [];
+            let shootingStars = [];
+            let particles = [];
 
-        function stepTitle() {
-          if (token !== runToken) return;
-          if (i < titleChars.length) {
-            titleTyped.textContent += titleChars[i++];
-            typingTimer = setTimeout(stepTitle, 85);
-          } else {
-            titleEmoji.textContent = state.titleEmoji || "";
-            i = 0;
-            typingTimer = setTimeout(stepBody, 220);
-          }
-        }
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                stars = [];
+                const count = Math.min(120, Math.floor((width * height) / 9000));
+                for (let i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: Math.random() * 1.6 + 0.4,
+                        alpha: Math.random(),
+                        speed: Math.random() * 0.015 + 0.005,
+                        drift: Math.random() * 0.07 + 0.02
+                    });
+                }
+            }
 
-        function stepBody() {
-          if (token !== runToken) return;
-          if (i < bodyChars.length) {
-            messageTyped.textContent += bodyChars[i++];
-            typingTimer = setTimeout(stepBody, 70);
-          } else {
-            caret.style.display = "none";
-          }
-        }
+            function spawnBurst() {
+                const cx = width / 2;
+                const cy = height / 2;
+                const palette = ['#f7e4b2', '#e6c57a', '#d4a64c', '#e598a8', '#fff5dc'];
+                for (let i = 0; i < 60; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 4.5 + 1.5;
+                    particles.push({
+                        x: cx,
+                        y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 2,
+                        size: Math.random() * 4.5 + 2.5,
+                        color: palette[Math.floor(Math.random() * palette.length)],
+                        alpha: 1,
+                        decay: Math.random() * 0.009 + 0.006,
+                        isHeart: Math.random() < 0.35
+                    });
+                }
+            }
 
-        stepTitle();
-      }
+            function drawHeart(x, y, size, color, alpha) {
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = color;
+                ctx.translate(x, y);
+                ctx.beginPath();
+                const s = size * 0.6;
+                ctx.moveTo(0, s * 0.3);
+                ctx.bezierCurveTo(-s, -s * 0.6, -s * 1.4, s * 0.8, 0, s * 1.6);
+                ctx.bezierCurveTo(s * 1.4, s * 0.8, s, -s * 0.6, 0, s * 0.3);
+                ctx.fill();
+                ctx.restore();
+            }
 
-      function openCard() {
-        startPiano();
-        envelopeScreen.style.display = "none";
-        card.classList.add("visible");
-        typeSequence();
-      }
+            function animateSky() {
+                ctx.clearRect(0, 0, width, height);
 
-      openBtn.addEventListener("click", openCard);
-      document.getElementById("replayBtn").addEventListener("click", () => {
-        startPiano();
-        typeSequence();
-      });
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    s.alpha += s.speed;
+                    if (s.alpha > 1 || s.alpha < 0.15) s.speed = -s.speed;
+                    s.y -= s.drift;
+                    if (s.y < 0) s.y = height;
 
-      const editModal = document.getElementById("editModal");
-      const inputTitle = document.getElementById("inputTitle");
-      const inputMessage = document.getElementById("inputMessage");
-      const inputSignature = document.getElementById("inputSignature");
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(255, 248, 230, ' + Math.max(0.1, Math.min(1, s.alpha)) + ')';
+                    ctx.fill();
+                }
 
-      document.getElementById("editBtn").addEventListener("click", () => {
-        inputTitle.value = state.title;
-        inputMessage.value = state.message;
-        inputSignature.value = state.signature;
-        editModal.classList.add("open");
-      });
+                if (Math.random() < 0.004 && shootingStars.length < 2) {
+                    shootingStars.push({
+                        x: Math.random() * width * 0.8 + width * 0.2,
+                        y: Math.random() * height * 0.35,
+                        len: Math.random() * 80 + 50,
+                        speed: Math.random() * 6 + 5,
+                        alpha: 1
+                    });
+                }
 
-      document.getElementById("cancelEdit").addEventListener("click", () => {
-        editModal.classList.remove("open");
-      });
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const st = shootingStars[i];
+                    st.x -= st.speed;
+                    st.y += st.speed * 0.45;
+                    st.alpha -= 0.015;
 
-      document.getElementById("saveEdit").addEventListener("click", () => {
-        state.title = inputTitle.value.trim() || DEFAULTS.title;
-        state.message = inputMessage.value || DEFAULTS.message;
-        state.signature = inputSignature.value.trim() || DEFAULTS.signature;
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-        editModal.classList.remove("open");
-        typeSequence();
-      });
+                    const grad = ctx.createLinearGradient(st.x, st.y, st.x + st.len, st.y - st.len * 0.45);
+                    grad.addColorStop(0, 'rgba(247, 228, 178, ' + st.alpha + ')');
+                    grad.addColorStop(1, 'rgba(247, 228, 178, 0)');
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(st.x, st.y);
+                    ctx.lineTo(st.x + st.len, st.y - st.len * 0.45);
+                    ctx.stroke();
 
-      const particles = document.getElementById("particles");
-      const glyphs = ["✨", "💛", "🎉", "💖"];
-      for (let p = 0; p < 18; p++) {
-        const el = document.createElement("span");
-        el.className = "particle";
-        el.textContent = glyphs[p % glyphs.length];
-        el.style.left = Math.random() * 100 + "%";
-        el.style.fontSize = 12 + Math.random() * 14 + "px";
-        el.style.animationDuration = 8 + Math.random() * 8 + "s";
-        el.style.animationDelay = Math.random() * 6 + "s";
-        particles.appendChild(el);
-      }
+                    if (st.alpha <= 0) shootingStars.splice(i, 1);
+                }
 
-      document.addEventListener("pointerdown", startPiano, { once: true });
-    })();
-  </script>
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.045;
+                    p.vx *= 0.99;
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+
+                    if (p.isHeart) {
+                        drawHeart(p.x, p.y, p.size, p.color, p.alpha);
+                    } else {
+                        ctx.save();
+                        ctx.globalAlpha = p.alpha;
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                }
+
+                window.requestAnimationFrame(animateSky);
+            }
+
+            /* =====================================================
+               3. موسيقى بيانو هادئة تلقائية (Web Audio API)
+            ===================================================== */
+            let audioCtx = null;
+            let musicTimer = null;
+            let musicStarted = false;
+            const melodyNotes = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23, 261.63, 329.63];
+            let noteIndex = 0;
+
+            function playSoftPianoNote(freq) {
+                try {
+                    if (!audioCtx || audioCtx.state !== 'running') return;
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 1.9);
+                } catch (err) {
+                    // تجاهل أي خطأ صوتي
+                }
+            }
+
+            function startMusic() {
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+
+                    if (!audioCtx) {
+                        audioCtx = new AudioContextClass();
+                    }
+
+                    const beginLoop = function () {
+                        if (!musicStarted && audioCtx && audioCtx.state === 'running') {
+                            musicStarted = true;
+                            playSoftPianoNote(melodyNotes[noteIndex % melodyNotes.length]);
+                            noteIndex++;
+                            musicTimer = window.setInterval(function () {
+                                playSoftPianoNote(melodyNotes[noteIndex % melodyNotes.length]);
+                                noteIndex++;
+                            }, 980);
+                        }
+                    };
+
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume().then(beginLoop).catch(function () {});
+                    } else {
+                        beginLoop();
+                    }
+                } catch (err) {
+                    // لا يوقف التطبيق في حال عدم دعم AudioContext
+                }
+            }
+
+            /* =====================================================
+               4. حركة فتح الظرف وتأثير الكتابة المتسلسل (العنوان ثم الرسالة)
+            ===================================================== */
+            let titleTypingTimer = null;
+            let bodyTypingTimer = null;
+            let isOpening = false;
+
+            const envelopeSection = document.getElementById('envelopeSection');
+            const envelopeBox = document.getElementById('envelopeBox');
+            const letterSection = document.getElementById('letterSection');
+            const letterCard = document.getElementById('letterCard');
+            const letterTitle = document.getElementById('letterTitle');
+            const letterBody = document.getElementById('letterBody');
+
+            function stopTypewriter() {
+                window.clearInterval(titleTypingTimer);
+                window.clearInterval(bodyTypingTimer);
+                titleTypingTimer = null;
+                bodyTypingTimer = null;
+            }
+
+            function startBodyTypewriter(text) {
+                window.clearInterval(bodyTypingTimer);
+                letterBody.textContent = '';
+                let index = 0;
+
+                bodyTypingTimer = window.setInterval(function () {
+                    if (index < text.length) {
+                        letterBody.textContent = text.slice(0, index + 1);
+                        const cursor = document.createElement('span');
+                        cursor.className = 'typing-cursor';
+                        letterBody.appendChild(cursor);
+                        index++;
+                    } else {
+                        window.clearInterval(bodyTypingTimer);
+                        bodyTypingTimer = null;
+                        letterBody.textContent = text;
+                    }
+                }, 70);
+            }
+
+            function startTypewriter(data) {
+                stopTypewriter();
+                const titleText = data.title || GIFT_DATA.title;
+                const bodyText = data.message || GIFT_DATA.message;
+
+                letterTitle.textContent = '';
+                letterBody.textContent = '';
+                let titleIndex = 0;
+
+                titleTypingTimer = window.setInterval(function () {
+                    if (titleIndex < titleText.length) {
+                        letterTitle.textContent = titleText.slice(0, titleIndex + 1);
+                        const cursor = document.createElement('span');
+                        cursor.className = 'typing-cursor';
+                        letterTitle.appendChild(cursor);
+                        titleIndex++;
+                    } else {
+                        window.clearInterval(titleTypingTimer);
+                        titleTypingTimer = null;
+                        letterTitle.textContent = titleText;
+                        startBodyTypewriter(bodyText);
+                    }
+                }, 85);
+            }
+
+            function openEnvelope() {
+                if (isOpening) return;
+                isOpening = true;
+                startMusic();
+
+                envelopeBox.classList.add('is-open');
+                spawnBurst();
+
+                window.setTimeout(function () {
+                    envelopeSection.classList.add('opacity-0', 'scale-95');
+                    window.setTimeout(function () {
+                        envelopeSection.classList.add('hidden');
+                        letterSection.classList.remove('hidden');
+                        window.requestAnimationFrame(function () {
+                            letterCard.classList.add('show');
+                            startTypewriter(GIFT_DATA);
+                            isOpening = false;
+                        });
+                    }, 380);
+                }, 460);
+            }
+
+            function closeEnvelope() {
+                stopTypewriter();
+                letterCard.classList.remove('show');
+                window.setTimeout(function () {
+                    letterSection.classList.add('hidden');
+                    envelopeSection.classList.remove('hidden');
+                    envelopeBox.classList.remove('is-open');
+                    window.requestAnimationFrame(function () {
+                        envelopeSection.classList.remove('opacity-0', 'scale-95');
+                    });
+                }, 400);
+            }
+
+            /* =====================================================
+               5. التهيئة وربط جميع الأحداث
+            ===================================================== */
+            resizeCanvas();
+            animateSky();
+            applyDataToUI(GIFT_DATA);
+
+            window.addEventListener('resize', resizeCanvas);
+
+            document.getElementById('envelopeTrigger').addEventListener('click', openEnvelope);
+            document.getElementById('envelopeTrigger').addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openEnvelope();
+                }
+            });
+            document.getElementById('openBtn').addEventListener('click', openEnvelope);
+
+            document.getElementById('replayBtn').addEventListener('click', function () {
+                startMusic();
+                spawnBurst();
+                startTypewriter(GIFT_DATA);
+            });
+
+            document.getElementById('closeBtn').addEventListener('click', closeEnvelope);
+
+            // تشغيل الموسيقى تلقائياً عند التحميل ومع أول تفاعل
+            startMusic();
+
+            function unlockAudioOnInteraction() {
+                startMusic();
+                if (musicStarted) {
+                    document.removeEventListener('click', unlockAudioOnInteraction);
+                    document.removeEventListener('touchstart', unlockAudioOnInteraction);
+                    document.removeEventListener('pointerdown', unlockAudioOnInteraction);
+                    document.removeEventListener('keydown', unlockAudioOnInteraction);
+                }
+            }
+
+            document.addEventListener('click', unlockAudioOnInteraction);
+            document.addEventListener('touchstart', unlockAudioOnInteraction, { passive: true });
+            document.addEventListener('pointerdown', unlockAudioOnInteraction, { passive: true });
+            document.addEventListener('keydown', unlockAudioOnInteraction);
+        });
+    </script>
 </body>
 </html>
